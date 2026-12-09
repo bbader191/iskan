@@ -1,5 +1,5 @@
-
-
+[index.html](https://github.com/user-attachments/files/36079705/index.html)
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.3.3/dist/email.min.js"></script>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 :root {
@@ -40,6 +41,11 @@ body { font-family: 'Tajawal', sans-serif; background: var(--gray-50); color: va
 .logo-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 32px; }
 .logo-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--navy-deep), var(--navy)); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: var(--shadow-lg); position: relative; }
 .logo-icon::after { content: ''; position: absolute; inset: -3px; border: 2px solid var(--gold); border-radius: 23px; opacity: 0.4; }
+
+.iskan-logo-big { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.iskan-logo-icon { width: 90px; height: 90px; background: linear-gradient(135deg, #f7f3eb, #ffffff); border-radius: 24px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(10,37,64,0.15); border: 2px solid var(--gold); }
+.iskan-logo-text { font-size: 42px; font-weight: 900; color: var(--navy-deep); letter-spacing: 4px; margin-top: 8px; background: linear-gradient(135deg, var(--navy-deep), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.iskan-logo-subtext { font-size: 11px; color: var(--gray-600); font-weight: 500; letter-spacing: 0.5px; }
 .brand-title { font-size: 26px; font-weight: 700; color: var(--navy-deep); margin-bottom: 4px; }
 .brand-sub { font-size: 13px; color: var(--gray-600); font-weight: 500; }
 
@@ -215,14 +221,19 @@ body { font-family: 'Tajawal', sans-serif; background: var(--gray-50); color: va
 <div id="loginScreen" class="login-screen">
   <div class="login-box">
     <div class="logo-wrap">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="44" height="44">
-          <path d="M3 21V8L12 3L21 8V21H3Z" stroke="#d4a857" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M9 21V12H15V21" stroke="#d4a857" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M3 21H21" stroke="#d4a857" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+      <div class="iskan-logo-big">
+        <div class="iskan-logo-icon">
+          <svg viewBox="0 0 60 60" fill="none" width="60" height="60">
+            <path d="M8 50V22L30 8L52 22V50H8Z" fill="url(#g1)" stroke="#d4a857" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M22 50V32H38V50" stroke="#d4a857" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+            <circle cx="30" cy="20" r="3" fill="#d4a857"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="60" y2="60"><stop stop-color="#0a2540"/><stop offset="1" stop-color="#1a3a5c"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="iskan-logo-text display-font">ISKAN</div>
+        <div class="iskan-logo-subtext">إسكان طلاب جامعة الملك فهد</div>
       </div>
-      <h1 class="brand-title display-font">نظام أمناء العمائر</h1>
+      <h1 class="brand-title display-font" style="margin-top:20px">نظام أمناء العمائر</h1>
       <p class="brand-sub">إدارة ومتابعة الأعمال الشهرية</p>
     </div>
     <div class="field"><label>البريد الإلكتروني</label><input type="email" id="loginEmail" placeholder="example@kfupm.edu.sa" autocomplete="username"></div>
@@ -242,14 +253,18 @@ body { font-family: 'Tajawal', sans-serif; background: var(--gray-50); color: va
 <div id="signupScreen" class="login-screen">
   <div class="login-box">
     <div class="logo-wrap">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="44" height="44">
-          <path d="M3 21V8L12 3L21 8V21H3Z" stroke="#d4a857" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M9 21V12H15V21" stroke="#d4a857" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M3 21H21" stroke="#d4a857" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+      <div class="iskan-logo-big">
+        <div class="iskan-logo-icon">
+          <svg viewBox="0 0 60 60" fill="none" width="60" height="60">
+            <path d="M8 50V22L30 8L52 22V50H8Z" fill="url(#g2)" stroke="#d4a857" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M22 50V32H38V50" stroke="#d4a857" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+            <circle cx="30" cy="20" r="3" fill="#d4a857"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="60" y2="60"><stop stop-color="#0a2540"/><stop offset="1" stop-color="#1a3a5c"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="iskan-logo-text display-font">ISKAN</div>
       </div>
-      <h1 class="brand-title display-font">إنشاء حساب</h1>
+      <h1 class="brand-title display-font" style="margin-top:20px">إنشاء حساب</h1>
       <p class="brand-sub">المشرف العام للنظام</p>
     </div>
     <div class="field"><label>الاسم الكامل</label><input type="text" id="signupName" placeholder="مثلاً: بدر آل شهاب"></div>
@@ -339,6 +354,37 @@ let newReportData = { type:null, severity:null, imageData:null };
 let editingItem = null, selectedBuildings = [];
 let BUILDINGS_CACHE = {};
 let USERS_CACHE = {};
+
+/* ==================== EMAILJS CONFIG ==================== */
+const EMAIL_CONFIG = {
+  serviceId: 'service_teahdwl',
+  templateId: 'template_8yw1jmg',
+  publicKey: 'EMi7nvej4hjNb_3wv'
+};
+
+// Initialize EmailJS
+try { emailjs.init({ publicKey: EMAIL_CONFIG.publicKey }); } catch(e) { console.error('EmailJS init:', e); }
+
+async function sendCredentialsEmail(name, email, password, role) {
+  const roleArabic = {
+    'general_supervisor': 'مشرف عام',
+    'amin': 'أمين عمائر',
+    'supervisor': 'مشرف طوابق'
+  }[role] || role;
+
+  try {
+    await emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.templateId, {
+      to_name: name,
+      to_email: email,
+      password: password,
+      role: roleArabic
+    });
+    return true;
+  } catch(e) {
+    console.error('Email send error:', e);
+    return false;
+  }
+}
 
 const REPORT_TYPES = {
   maintenance: { label:'صيانة', icon:'🔧', tag:'tag-maintenance' },
@@ -430,9 +476,10 @@ async function showApp() {
   document.getElementById('appScreen').classList.add('active');
   document.getElementById('userAvatar').textContent = currentUser.initial || currentUser.name[0];
   document.getElementById('userName').textContent = currentUser.name;
-  const roleLabels = { admin:'مشرف عام', amin:'أمين عمائر', supervisor:'مشرف طوابق' };
+  const roleLabels = { admin:'المدير العام', general_supervisor:'مشرف عام', amin:'أمين عمائر', supervisor:'مشرف طوابق' };
   document.getElementById('userRole').textContent = roleLabels[currentUser.role];
   await refreshCaches();
+  await logNotification('login', `تسجيل دخول: ${currentUser.name}`, { role: currentUser.role });
   renderNav();
   goTo('home');
 }
@@ -475,6 +522,43 @@ async function nextReportNumber() {
   } catch(e) { console.error(e); return Date.now(); }
 }
 
+/* ==================== NOTIFICATIONS ==================== */
+async function logNotification(type, message, data = {}) {
+  try {
+    await fb.addDoc(fb.collection(fb.db, 'notifications'), {
+      type, message, data,
+      userId: currentUser?.uid || '',
+      userName: currentUser?.name || '',
+      userRole: currentUser?.role || '',
+      createdAt: new Date().toISOString(),
+      read: false
+    });
+  } catch(e) { console.error(e); }
+}
+
+async function loadNotifications(limit = 50) {
+  try {
+    const snap = await fb.getDocs(fb.collection(fb.db, 'notifications'));
+    const notifs = [];
+    snap.forEach(d => notifs.push({ id: d.id, ...d.data() }));
+    notifs.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+    return notifs.slice(0, limit);
+  } catch(e) { console.error(e); return []; }
+}
+
+async function markAllNotificationsRead() {
+  try {
+    const snap = await fb.getDocs(fb.collection(fb.db, 'notifications'));
+    const updates = [];
+    snap.forEach(d => {
+      if (!d.data().read) {
+        updates.push(fb.updateDoc(fb.doc(fb.db, 'notifications', d.id), { read: true }));
+      }
+    });
+    await Promise.all(updates);
+  } catch(e) { console.error(e); }
+}
+
 /* ==================== NAVIGATION ==================== */
 function renderNav() {
   const nav = document.getElementById('bottomNav');
@@ -494,10 +578,12 @@ function renderNav() {
       { id:'searchReport', label:'بحث', icon:iconSearch() },
     ];
   } else {
+    // admin + general_supervisor يشوفون نفس القائمة
     items = [
       { id:'home', label:'الرئيسية', icon:iconHome() },
       { id:'manageAmins', label:'الأمناء', icon:iconUsers() },
       { id:'allReports', label:'التقارير', icon:iconList() },
+      { id:'notifications', label:'إشعارات', icon:iconBell() },
       { id:'exports', label:'تصدير', icon:iconDownload() },
     ];
   }
@@ -518,8 +604,52 @@ async function goTo(page) {
     case 'manageSupervisors': renderManageSupervisors(); break;
     case 'manageAmins': renderManageAmins(); break;
     case 'allReports': renderAllReports(); break;
+    case 'notifications': renderNotifications(); break;
     case 'exports': renderExports(); break;
   }
+}
+
+async function renderNotifications() {
+  await markAllNotificationsRead();
+  const notifs = await loadNotifications(100);
+  const typeInfo = {
+    login: { icon: '🔓', color: 'var(--blue)', bg: 'var(--blue-soft)', label: 'تسجيل دخول' },
+    amin_deleted: { icon: '🗑️', color: 'var(--red)', bg: 'var(--red-soft)', label: 'حذف أمين' },
+    supervisor_deleted: { icon: '🗑️', color: 'var(--red)', bg: 'var(--red-soft)', label: 'حذف مشرف' },
+    amin_added: { icon: '➕', color: 'var(--green)', bg: 'var(--green-soft)', label: 'إضافة أمين' },
+    supervisor_added: { icon: '➕', color: 'var(--green)', bg: 'var(--green-soft)', label: 'إضافة مشرف' },
+    general_supervisor_added: { icon: '👨‍💼', color: '#7c3aed', bg: '#f3e8ff', label: 'إضافة مشرف عام' },
+    general_supervisor_deleted: { icon: '🗑️', color: 'var(--red)', bg: 'var(--red-soft)', label: 'حذف مشرف عام' },
+    building_added: { icon: '🏢', color: 'var(--navy)', bg: 'var(--blue-soft)', label: 'إضافة عمارة' },
+    building_deleted: { icon: '🗑️', color: 'var(--red)', bg: 'var(--red-soft)', label: 'حذف عمارة' },
+    report_new: { icon: '📋', color: 'var(--orange)', bg: 'var(--orange-soft)', label: 'تقرير جديد' },
+    report_status: { icon: '🔄', color: 'var(--blue)', bg: 'var(--blue-soft)', label: 'تحديث حالة' }
+  };
+
+  let html = `<h1 class="page-title display-font">الإشعارات</h1>
+    <p class="page-subtitle">كل الأحداث في النظام (${notifs.length})</p>`;
+
+  if (notifs.length === 0) {
+    html += `<div class="empty-state"><div class="empty-state-icon">🔔</div><div>لا توجد إشعارات</div></div>`;
+  } else {
+    html += notifs.map(n => {
+      const info = typeInfo[n.type] || { icon: '📌', color: 'var(--gray-600)', bg: 'var(--gray-100)', label: 'حدث' };
+      const when = new Date(n.createdAt);
+      const date = when.toLocaleDateString('ar-SA');
+      const time = when.toLocaleTimeString('ar-SA', { hour:'2-digit', minute:'2-digit' });
+      return `<div class="mgmt-card" style="padding:14px 16px">
+        <div class="mgmt-card-avatar" style="background:${info.bg};color:${info.color}">${info.icon}</div>
+        <div class="mgmt-card-info">
+          <div class="mgmt-card-name">${escapeHtml(n.message)}</div>
+          <div class="mgmt-card-meta">
+            <span style="background:${info.bg};color:${info.color};padding:2px 8px;border-radius:6px;font-weight:700;font-size:10px">${info.label}</span>
+            • 📅 ${date} ${time}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('pageContent').innerHTML = html;
 }
 
 function isOverdue(report) {
@@ -527,8 +657,17 @@ function isOverdue(report) {
   return (new Date() - new Date(report.createdAt)) / (1000*60*60*24) > OVERDUE_DAYS;
 }
 
+// دالة تحقق إذا المستخدم عنده صلاحيات إدارية (admin أو مشرف عام)
+function isAdminLevel() {
+  return currentUser.role === 'admin' || currentUser.role === 'general_supervisor';
+}
+// فقط الـ admin الأساسي يقدر يضيف/يحذف مشرفين عامين
+function isMainAdmin() {
+  return currentUser.role === 'admin';
+}
+
 function getBuildingsForUser() {
-  if (currentUser.role === 'admin') return BUILDINGS_CACHE;
+  if (isAdminLevel()) return BUILDINGS_CACHE;
   if (currentUser.role === 'amin') {
     const f = {};
     Object.entries(BUILDINGS_CACHE).forEach(([id,b]) => { if (b.aminId === currentUser.uid) f[id] = b; });
@@ -599,6 +738,7 @@ async function renderHome() {
       </div>
       ${menuCard('manageAmins', '👤', 'إدارة الأمناء والعمائر', 'إضافة أمناء وتعيين عمائرهم', 'var(--navy-deep)', 'white')}
       ${menuCard('allReports', '📋', 'كل التقارير', 'عرض كافة التقارير', 'var(--gold-soft)', 'var(--navy-deep)')}
+      ${menuCard('notifications', '🔔', 'الإشعارات', 'كل أحداث النظام (دخول/حذف/إضافة)', 'var(--orange-soft)', 'var(--orange)')}
       ${menuCard('exports', '📊', 'تصدير Excel', 'تنزيل تقارير كاملة', 'var(--green-soft)', 'var(--green)')}`;
   }
   document.getElementById('pageContent').innerHTML = html;
@@ -618,10 +758,36 @@ function menuCard(page, icon, title, desc, bg, color) {
 /* ==================== ADMIN: MANAGE AMINS & BUILDINGS ==================== */
 function renderManageAmins() {
   const amins = Object.entries(USERS_CACHE).filter(([_,u]) => u.role === 'amin');
+  const generalSupervisors = Object.entries(USERS_CACHE).filter(([_,u]) => u.role === 'general_supervisor');
 
   let html = `<h1 class="page-title display-font">إدارة الأمناء والعمائر</h1>
-    <p class="page-subtitle">أضف العمائر والأمناء، وعين العمائر لكل أمين</p>
+    <p class="page-subtitle">أضف العمائر والأمناء، وعين العمائر لكل أمين</p>`;
 
+  // قسم المشرفين العامين (يظهر فقط للـ admin الأساسي)
+  if (isMainAdmin()) {
+    html += `
+    <div class="section-title"><h2>المشرفين العامين (${generalSupervisors.length})</h2>
+      <button class="add-btn" onclick="openGeneralSupervisorModal()">+ إضافة مشرف عام</button></div>`;
+
+    if (generalSupervisors.length === 0) {
+      html += `<div class="empty-state" style="padding:24px 20px"><div style="font-size:13px">لا يوجد مشرفين عامين</div></div>`;
+    } else {
+      for (const [uid, u] of generalSupervisors) {
+        html += `<div class="mgmt-card">
+          <div class="mgmt-card-avatar" style="background:linear-gradient(135deg, #7c3aed, #a78bfa);color:white">${u.initial || u.name[0]}</div>
+          <div class="mgmt-card-info">
+            <div class="mgmt-card-name">${escapeHtml(u.name)}</div>
+            <div class="mgmt-card-meta">${escapeHtml(u.email)} • صلاحيات مشرف عام</div>
+          </div>
+          <div class="mgmt-card-actions">
+            <button class="icon-btn delete" onclick="deleteGeneralSupervisor('${uid}')" title="حذف">${iconTrash()}</button>
+          </div>
+        </div>`;
+      }
+    }
+  }
+
+  html += `
     <div class="section-title"><h2>العمائر (${Object.keys(BUILDINGS_CACHE).length})</h2>
       <button class="add-btn" onclick="openBuildingModal()">+ إضافة عمارة</button></div>`;
 
@@ -652,19 +818,127 @@ function renderManageAmins() {
   } else {
     for (const [uid, u] of amins) {
       const myBuildings = Object.entries(BUILDINGS_CACHE).filter(([_,b]) => b.aminId === uid);
-      html += `<div class="mgmt-card">
-        <div class="mgmt-card-avatar gold">${u.initial || u.name[0]}</div>
-        <div class="mgmt-card-info">
-          <div class="mgmt-card-name">${escapeHtml(u.name)}</div>
-          <div class="mgmt-card-meta">${escapeHtml(u.email)} • ${myBuildings.length} عمائر</div>
+      const mySupervisors = Object.entries(USERS_CACHE).filter(([_,x]) => x.role === 'supervisor' && x.aminId === uid);
+      html += `<div class="mgmt-card" style="flex-direction:column;align-items:stretch;gap:10px">
+        <div style="display:flex;align-items:center;gap:12px;width:100%">
+          <div class="mgmt-card-avatar gold">${u.initial || u.name[0]}</div>
+          <div class="mgmt-card-info">
+            <div class="mgmt-card-name">${escapeHtml(u.name)}</div>
+            <div class="mgmt-card-meta">${escapeHtml(u.email)} • ${myBuildings.length} عمائر • ${mySupervisors.length} مشرفين</div>
+          </div>
+          <div class="mgmt-card-actions">
+            <button class="icon-btn edit" onclick="openAminBuildingsModal('${uid}')" title="تعديل العمائر">${iconEdit()}</button>
+            <button class="icon-btn delete" onclick="deleteAmin('${uid}')" title="حذف الأمين">${iconTrash()}</button>
+          </div>
         </div>
-        <div class="mgmt-card-actions">
-          <button class="icon-btn edit" onclick="openAminBuildingsModal('${uid}')">${iconEdit()}</button>
-        </div>
+        ${mySupervisors.length > 0 ? `
+          <div style="margin-right:12px;padding:10px 12px;background:var(--gray-50);border-radius:10px;border-right:3px solid var(--navy-light)">
+            <div style="font-size:11px;font-weight:700;color:var(--gray-600);margin-bottom:8px">👷 مشرفي الطوابق تحت إشرافه:</div>
+            ${mySupervisors.map(([sid, s]) => {
+              const b = BUILDINGS_CACHE[s.building];
+              return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--gray-100);font-size:12px">
+                <div>
+                  <b style="color:var(--navy-deep)">${escapeHtml(s.name)}</b>
+                  <span style="color:var(--gray-600)"> • ${b ? escapeHtml(b.name) : '—'} • ط${s.floor}</span>
+                </div>
+                <button class="icon-btn delete" style="width:28px;height:28px" onclick="deleteSupervisor('${sid}')" title="حذف">${iconTrash()}</button>
+              </div>`;
+            }).join('')}
+          </div>` : `
+          <div style="margin-right:12px;padding:8px 12px;background:var(--gray-50);border-radius:10px;font-size:12px;color:var(--gray-400);text-align:center">
+            لا يوجد مشرفي طوابق تحت إشرافه بعد
+          </div>`}
       </div>`;
     }
   }
   document.getElementById('pageContent').innerHTML = html;
+}
+
+function openGeneralSupervisorModal() {
+  editingItem = null;
+  openModal(`<div class="modal-title">إضافة مشرف عام</div>
+    <div style="background:#f3e8ff;padding:12px;border-radius:10px;font-size:12px;color:#7c3aed;margin-bottom:16px;line-height:1.7">
+      <b>⚠️ هام:</b> المشرف العام راح يشوف كل شي تشوفه أنت ويقدر يحذف الأمناء ويضيف عمائر، لكن ما يقدر يضيف مشرفين عامين آخرين.
+    </div>
+    <div class="field"><label>الاسم الكامل</label><input type="text" id="gsName" placeholder="مثلاً: عبدالله"></div>
+    <div class="field"><label>البريد الإلكتروني</label><input type="email" id="gsEmail" placeholder="مثلاً: abdullah@kfupm.edu.sa"></div>
+    <div class="field"><label>كلمة المرور (6 أحرف على الأقل)</label><input type="text" id="gsPass" placeholder="مثلاً: 123456"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveGeneralSupervisor()">إضافة</button>
+    </div>`);
+}
+
+async function saveGeneralSupervisor() {
+  const name = document.getElementById('gsName').value.trim();
+  const email = document.getElementById('gsEmail').value.trim();
+  const pass = document.getElementById('gsPass').value.trim();
+  if (!name || !email || !pass) return toast('املأ كل البيانات', 'error');
+  if (pass.length < 6) return toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+
+  const adminUid = currentUser.uid;
+  try {
+    const cred = await fb.createUserWithEmailAndPassword(fb.auth, email, pass);
+    await fb.setDoc(fb.doc(fb.db, 'users', cred.user.uid), {
+      name, email, role: 'general_supervisor',
+      initial: name[0],
+      createdAt: new Date().toISOString(),
+      createdBy: adminUid
+    });
+
+    try {
+      await fb.addDoc(fb.collection(fb.db, 'notifications'), {
+        type: 'general_supervisor_added',
+        message: `إضافة مشرف عام جديد: ${name}`,
+        data: { name, email },
+        userId: adminUid,
+        userName: currentUser?.name || '',
+        userRole: 'admin',
+        createdAt: new Date().toISOString(),
+        read: false
+      });
+    } catch(logErr) { console.error(logErr); }
+
+    const emailSent = await sendCredentialsEmail(name, email, pass, 'general_supervisor');
+
+    await fb.signOut(fb.auth);
+    closeModal();
+    toast(emailSent ? `تم إنشاء المشرف العام وإرسال الإيميل ✉️` : 'تم إنشاء المشرف العام (فشل إرسال الإيميل)', 'success');
+  } catch(e) {
+    console.error(e);
+    if (e.code === 'auth/email-already-in-use') toast('البريد مستخدم من قبل', 'error');
+    else toast('خطأ: ' + e.message, 'error');
+  }
+}
+
+async function deleteGeneralSupervisor(uid) {
+  const gs = USERS_CACHE[uid];
+  if (!gs) return;
+  if (!confirm(`متأكد من حذف المشرف العام "${gs.name}"؟`)) return;
+  try {
+    await fb.deleteDoc(fb.doc(fb.db, 'users', uid));
+    await logNotification('general_supervisor_deleted', `حذف المشرف العام: ${gs.name}`, { name: gs.name });
+    await refreshCaches();
+    toast('تم الحذف', 'success');
+    renderManageAmins();
+  } catch(e) { console.error(e); toast('خطأ في الحذف', 'error'); }
+}
+
+async function deleteAmin(uid) {
+  const amin = USERS_CACHE[uid];
+  if (!amin) return;
+  if (!confirm(`متأكد من حذف الأمين "${amin.name}"؟\n\nملاحظة: سيتم إلغاء تعيين عمائره، وحسابه لن يقدر يستخدم النظام بعدها.`)) return;
+  try {
+    const unassigns = Object.entries(BUILDINGS_CACHE)
+      .filter(([_,b]) => b.aminId === uid)
+      .map(([bid]) => fb.updateDoc(fb.doc(fb.db, 'buildings', bid), { aminId: '' }));
+    await Promise.all(unassigns);
+    await fb.deleteDoc(fb.doc(fb.db, 'users', uid));
+    await logNotification('amin_deleted', `تم حذف الأمين: ${amin.name}`, { name: amin.name });
+    await refreshCaches();
+    toast('تم حذف الأمين', 'success');
+    renderManageAmins();
+  } catch(e) { console.error(e); toast('خطأ في الحذف', 'error'); }
 }
 
 function openBuildingModal(id = null) {
@@ -693,9 +967,11 @@ async function saveBuilding() {
   try {
     if (editingItem) {
       await fb.updateDoc(fb.doc(fb.db, 'buildings', editingItem), { name, aminId });
+      await logNotification('building_added', `تعديل عمارة: ${name}`, { name });
     } else {
       const id = 'B' + Date.now();
       await fb.setDoc(fb.doc(fb.db, 'buildings', id), { name, aminId, createdAt: new Date().toISOString() });
+      await logNotification('building_added', `إضافة عمارة جديدة: ${name}`, { name });
     }
     await refreshCaches();
     closeModal();
@@ -705,9 +981,11 @@ async function saveBuilding() {
 }
 
 async function deleteBuilding(id) {
-  if (!confirm('متأكد من حذف العمارة؟')) return;
+  const b = BUILDINGS_CACHE[id];
+  if (!confirm(`متأكد من حذف العمارة "${b?.name}"؟`)) return;
   try {
     await fb.deleteDoc(fb.doc(fb.db, 'buildings', id));
+    await logNotification('building_deleted', `حذف عمارة: ${b?.name || id}`, { name: b?.name });
     await refreshCaches();
     toast('تم الحذف', 'success');
     renderManageAmins();
@@ -752,12 +1030,26 @@ async function saveAmin() {
       createdBy: adminUid
     });
 
-    // Sign back in as admin — need admin password :(
-    // Workaround: ask admin to re-login after creating amin
-    await fb.signOut(fb.auth);
+    // Log before sign out (while we still have the admin context in Firestore)
+    try {
+      await fb.addDoc(fb.collection(fb.db, 'notifications'), {
+        type: 'amin_added',
+        message: `إضافة أمين جديد: ${name}`,
+        data: { name, email },
+        userId: adminUid,
+        userName: currentUser?.name || '',
+        userRole: 'admin',
+        createdAt: new Date().toISOString(),
+        read: false
+      });
+    } catch(logErr) { console.error(logErr); }
 
+    // إرسال الإيميل
+    const emailSent = await sendCredentialsEmail(name, email, pass, 'amin');
+
+    await fb.signOut(fb.auth);
     closeModal();
-    toast('تم إنشاء الأمين، أعد تسجيل الدخول', 'success');
+    toast(emailSent ? `تم إنشاء الأمين وإرسال الإيميل ✉️` : 'تم إنشاء الأمين (فشل إرسال الإيميل)', 'success');
   } catch(e) {
     console.error(e);
     if (e.code === 'auth/email-already-in-use') toast('البريد مستخدم من قبل', 'error');
@@ -840,10 +1132,26 @@ function renderManageSupervisors() {
           <div class="mgmt-card-name">${escapeHtml(s.name)}</div>
           <div class="mgmt-card-meta">${escapeHtml(s.email)} • 🏢 ${b ? escapeHtml(b.name) : '—'} • طابق ${s.floor}</div>
         </div>
+        <div class="mgmt-card-actions">
+          <button class="icon-btn delete" onclick="deleteSupervisor('${uid}')" title="حذف المشرف">${iconTrash()}</button>
+        </div>
       </div>`;
     });
   }
   document.getElementById('pageContent').innerHTML = html;
+}
+
+async function deleteSupervisor(uid) {
+  const sup = USERS_CACHE[uid];
+  if (!sup) return;
+  if (!confirm(`متأكد من حذف المشرف "${sup.name}"؟\n\nملاحظة: حسابه لن يقدر يستخدم النظام بعدها.`)) return;
+  try {
+    await fb.deleteDoc(fb.doc(fb.db, 'users', uid));
+    await logNotification('supervisor_deleted', `حذف المشرف: ${sup.name}`, { name: sup.name, by: currentUser.name });
+    await refreshCaches();
+    toast('تم حذف المشرف', 'success');
+    renderManageSupervisors();
+  } catch(e) { console.error(e); toast('خطأ في الحذف', 'error'); }
 }
 
 function openSupervisorModal() {
@@ -885,9 +1193,24 @@ async function saveSupervisor() {
       aminId: aminUid,
       createdAt: new Date().toISOString()
     });
+    try {
+      await fb.addDoc(fb.collection(fb.db, 'notifications'), {
+        type: 'supervisor_added',
+        message: `إضافة مشرف طوابق: ${name}`,
+        data: { name, email, building, floor },
+        userId: aminUid,
+        userName: currentUser?.name || '',
+        userRole: 'amin',
+        createdAt: new Date().toISOString(),
+        read: false
+      });
+    } catch(logErr) { console.error(logErr); }
+
+    const emailSent = await sendCredentialsEmail(name, email, pass, 'supervisor');
+
     await fb.signOut(fb.auth);
     closeModal();
-    toast('تم إنشاء المشرف، أعد تسجيل الدخول', 'success');
+    toast(emailSent ? `تم إنشاء المشرف وإرسال الإيميل ✉️` : 'تم إنشاء المشرف (فشل إرسال الإيميل)', 'success');
   } catch(e) {
     console.error(e);
     if (e.code === 'auth/email-already-in-use') toast('البريد مستخدم من قبل', 'error');
@@ -992,6 +1315,7 @@ async function submitReport() {
       createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
       note: ''
     });
+    await logNotification('report_new', `تقرير جديد #${num}: ${title}`, { number: num, title, building: currentUser.building });
     toast(`تم إرسال التقرير رقم #${num}`, 'success');
     setTimeout(() => goTo('myReports'), 1000);
   } catch(e) {
@@ -1027,7 +1351,7 @@ async function doSearch() {
 }
 
 function filterReportsForUser(reports) {
-  if (currentUser.role === 'admin') return reports;
+  if (isAdminLevel()) return reports;
   if (currentUser.role === 'amin') {
     const buildings = getBuildingsForUser();
     const ids = Object.keys(buildings);
@@ -1037,7 +1361,7 @@ function filterReportsForUser(reports) {
 }
 
 function canManageReports() {
-  return currentUser.role === 'amin' || currentUser.role === 'admin';
+  return currentUser.role === 'amin' || isAdminLevel();
 }
 
 /* ==================== REPORTS LIST ==================== */
@@ -1253,6 +1577,7 @@ function iconDownload() { return `<svg width="20" height="20" viewBox="0 0 24 24
 function iconArrow() { return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`; }
 function iconEdit() { return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4C3.5 4 3 4.2 2.6 4.6C2.2 5 2 5.5 2 6V20C2 20.5 2.2 21 2.6 21.4C3 21.8 3.5 22 4 22H18C18.5 22 19 21.8 19.4 21.4C19.8 21 20 20.5 20 20V13"/><path d="M18.5 2.5C18.9 2.1 19.4 1.9 19.9 1.9C20.4 1.9 20.9 2.1 21.3 2.5C21.7 2.9 21.9 3.4 21.9 3.9C21.9 4.4 21.7 4.9 21.3 5.3L12 14.6L8 15.6L9 11.6L18.5 2.5Z"/></svg>`; }
 function iconTrash() { return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6V20C19 20.5 18.8 21 18.4 21.4C18 21.8 17.5 22 17 22H7C6.5 22 6 21.8 5.6 21.4C5.2 21 5 20.5 5 20V6M8 6V4C8 3.5 8.2 3 8.6 2.6C9 2.2 9.5 2 10 2H14C14.5 2 15 2.2 15.4 2.6C15.8 3 16 3.5 16 4V6"/></svg>`; }
+function iconBell() { return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"/><path d="M13.73 21C13.55 21.3 13.31 21.56 13.02 21.74C12.73 21.91 12.39 22 12.05 22C11.71 22 11.38 21.91 11.09 21.74C10.8 21.56 10.56 21.3 10.38 21"/></svg>`; }
 
 document.getElementById('loginPass')?.addEventListener('keypress', e => { if (e.key === 'Enter') doLogin(); });
 </script>
